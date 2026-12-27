@@ -1,15 +1,18 @@
 """Replay the reference changes in temporary copies or export a clean baseline."""
 
 import argparse
+import io
 import json
 import shutil
 import subprocess
 import sys
+import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
 
 ROOT = Path(__file__).resolve().parents[1]
+REPLAY_REVISION = "a8bf4552977150e6eb61d5b05ff18a095c44b8ae"
 FIRST = ROOT / "examples/baseline/001-retries.patch"
 SECOND = ROOT / "examples/passing/002-merchant-policy.patch"
 DEFECT = ROOT / "examples/failing/rotate-key.patch"
@@ -53,10 +56,19 @@ REPLAYS = {
 
 
 def copy_project(destination: Path) -> None:
-    for name in ("app", "tests", "verification", "memory", "intents"):
-        shutil.copytree(ROOT / name, destination / name, ignore=IGNORE)
-    for name in ("pyproject.toml", "uv.lock"):
-        shutil.copy2(ROOT / name, destination / name)
+    paths = ("app", "tests", "verification", "memory", "intents", "pyproject.toml", "uv.lock")
+    try:
+        archive = subprocess.check_output(
+            ["git", "archive", "--format=tar", REPLAY_REVISION, *paths],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        raise SystemExit(
+            f"The demo needs reference commit {REPLAY_REVISION[:7]}. Run it from a full Git clone."
+        ) from None
+    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as snapshot:
+        snapshot.extractall(destination, filter="data")
 
 
 def patch(destination: Path, path: Path, *, reverse: bool = False) -> None:

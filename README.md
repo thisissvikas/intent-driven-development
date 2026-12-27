@@ -53,7 +53,8 @@ make demo
 ```
 
 The replay works without credentials or external runtime services after installing dependencies.
-It uses temporary application snapshots and writes evidence under `.idd/demo/`.
+It uses the original reference commit `a8bf455` from your Git history, creates temporary
+application snapshots and writes evidence under `.idd/demo/`.
 
 | Command | What to inspect |
 | --- | --- |
