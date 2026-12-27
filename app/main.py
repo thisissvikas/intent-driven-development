@@ -53,4 +53,5 @@ def create_app(
     return app
 
 
+# Uvicorn serves this module-level ASGI application.
 app = create_app()
