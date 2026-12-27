@@ -1,0 +1,62 @@
+name: IDD Verification
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: idd-verification-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: IDD deterministic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out approved base
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: approved
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python and uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.13.13'
+          python-version: '3.12'
+          enable-cache: false
+
+      - name: Install approved locked dependencies
+        working-directory: approved
+        run: uv sync --locked
+
+      - name: Execute verification
+        working-directory: approved
+        run: uv run --locked --no-sync python -m verification.ci verify --candidate ../candidate --out ../evidence
+
+      - name: Upload deterministic evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: idd-deterministic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/evidence.json
+            evidence/report.md
+            evidence/*.xml
+          if-no-files-found: ignore
+          retention-days: 14

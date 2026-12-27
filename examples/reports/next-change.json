@@ -1,0 +1,311 @@
+{
+  "execution": {
+    "format_version": 1,
+    "intent_id": "IDD-002",
+    "revision": null,
+    "base_revision": null,
+    "working_tree": true,
+    "fingerprint": "01cd3b63ee2d5b58bb14b53fda79cd7bcc8fb262e85d73e27122a077f711f083",
+    "generated_at": "2026-12-27T09:30:45.570294Z",
+    "elapsed_seconds": 1.163,
+    "metadata_valid": true,
+    "prechecks_passed": true,
+    "units": {
+      "exit_code": 0,
+      "duration_seconds": 0.365,
+      "complete": true,
+      "cases": [
+        {
+          "id": "tests/test_payments.py::test_create_and_get",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_provider_permanent_failure",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing/attempts]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_amount_validation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retries_ordinary_transient_failure",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "regression": {
+      "exit_code": 0,
+      "duration_seconds": 0.393,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_acceptance.py::test_backoff",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_charge_survives_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_acceptance.py::test_exhaustion",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_transient_recovery",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_invariants.py::test_completed_payment_replay",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_concurrent_submissions",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_permanent_failure_is_terminal",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_conflicting_amount",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_payment_keys_are_merchant_scoped",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_success_contract",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "independent": {
+      "exit_code": 0,
+      "duration_seconds": 0.377,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_merchant_retries.py::test_configured_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_default_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_in_flight_policy_is_stable",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_invalid_limits",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_lower_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_merchant_isolation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_zero_retries",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        }
+      ]
+    }
+  },
+  "specification": "intents/002-configurable-retries.md",
+  "approval_reference": "example",
+  "title": "Merchant-specific retry limits",
+  "original_intent": "Allow merchants to configure a retry limit between zero and three while preserving the existing behaviour for merchants without an explicit configuration.",
+  "behavioural_changes": [
+    "Allow each merchant to configure a limit of zero through three retries.",
+    "Keep the default at three and take the limit when a logical payment is reserved.",
+    "Keep the existing backoff and stable provider key across retries."
+  ],
+  "criteria": [
+    {
+      "id": "AC-006",
+      "title": "A merchant can disable retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_zero_retries"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-007",
+      "title": "A merchant can configure fewer retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_lower_limit",
+        "verification/test_merchant_retries.py::test_in_flight_policy_is_stable"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-008",
+      "title": "The default remains three retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_default_limit"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-009",
+      "title": "Invalid retry limits are rejected",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_invalid_limits"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-010",
+      "title": "Configured retries cannot duplicate a charge",
+      "critical": true,
+      "tests": [
+        "verification/test_merchant_retries.py::test_configured_lost_response"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-011",
+      "title": "Previously approved payment behaviour remains intact",
+      "critical": false,
+      "tests": [
+        "verification/test_regression.py::test_success_contract",
+        "verification/test_invariants.py::test_completed_payment_replay",
+        "verification/test_invariants.py::test_permanent_failure_is_terminal"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-012",
+      "title": "Merchant policies are isolated",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_merchant_isolation"
+      ],
+      "state": "PASSED"
+    }
+  ],
+  "coverage": {
+    "numerator": 7,
+    "denominator": 7
+  },
+  "alignment": {
+    "numerator": 7,
+    "denominator": 7
+  },
+  "conventional": "PASSED",
+  "regression": "PASSED",
+  "independent": "PASSED",
+  "critical_invariant_violations": [],
+  "observations": [
+    {
+      "test": "verification/test_acceptance.py::test_charge_survives_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_completed_payment_replay",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_concurrent_submissions",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_configured_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_zero_retries",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    }
+  ],
+  "qualitative": {
+    "status": "NOT CONFIGURED"
+  },
+  "memory_changes": [
+    "memory/system.md",
+    "memory/behaviour.md",
+    "memory/invariants.md"
+  ],
+  "upstream_passed": true,
+  "recommendation": "ELIGIBLE FOR HUMAN REVIEW"
+}

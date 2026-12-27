@@ -1,0 +1,26 @@
+[project]
+name = "intent-driven-development"
+version = "0.1.0"
+description = "An executable Intent-Driven Development example"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "pydantic>=2.10,<3", "uvicorn>=0.34,<1"]
+
+[project.optional-dependencies]
+ai = ["openai>=2,<3"]
+
+[dependency-groups]
+dev = ["httpx2>=2,<3", "pytest>=8,<10", "pyyaml>=6,<7", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "verification"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "-m", "not baseline"]
+junit_family = "xunit1"
+markers = ["baseline: checks for the original replay state"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

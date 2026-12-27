@@ -1,0 +1,89 @@
+--- a/app/payment_service.py
++++ b/app/payment_service.py
+@@ -79,14 +79,20 @@
+             return payment.view()
+ 
+     def _process(self, payment: Payment) -> None:
+-        outcome = self.provider.charge(payment.id, payment.request.amount_minor)
+-        payment.attempts.append(Attempt(number=1, outcome=outcome))
+-        if outcome == Outcome.SUCCESS:
+-            payment.status = "succeeded"
+-        elif outcome == Outcome.LOST_RESPONSE:
+-            payment.status = "unknown"
+-        else:
+-            payment.status = "failed"
++        ambiguous = False
++        for number in range(1, 5):
++            if number > 1:
++                self._sleep(2 ** (number - 2))
++            # A lost response can hide a committed charge. Reuse the same provider key.
++            outcome = self.provider.charge(payment.id, payment.request.amount_minor)
++            payment.attempts.append(Attempt(number=number, outcome=outcome))
++            if outcome == Outcome.SUCCESS:
++                payment.status = "succeeded"
++                return
++            if outcome == Outcome.PERMANENT:
++                break
++            ambiguous |= outcome == Outcome.LOST_RESPONSE
++        payment.status = "unknown" if ambiguous else "failed"
+ 
+     def get(self, payment_id: str) -> PaymentView:
+         payment = self._find(payment_id)
+--- a/memory/system.md
++++ b/memory/system.md
+@@ -22,7 +22,8 @@
+ processing and reads for that logical payment. The service uses its internal payment ID as
+ the provider key. The provider atomically records one charge per key and replays success for
+ a committed key with the same amount, including after a lost response. Its ledger is separate
+-from payment state. The service makes one synchronous provider call.
++from payment state. Retries are synchronous and use that same key on every attempt. The retry policy lives in
++the payment service and uses an injected sleeper in verification. See [IDD-001](../intents/001-payment-retries.md).
+ 
+ The guarantee applies to one process and provider instance. Restarts lose state. Clients must
+ retain their original keys. Real money movement would need durable identity, authentication,
+--- a/memory/behaviour.md
++++ b/memory/behaviour.md
+@@ -4,7 +4,7 @@
+ | --- | --- | --- |
+ | BEH-001 | An accepted charge creates one payment in `succeeded` status. | Baseline |
+ | BEH-002 | A permanent failure creates a `failed` payment without another attempt. | Baseline |
+-| BEH-003 | A transient failure creates a `failed` payment after one attempt. A lost response creates an `unknown` payment after one attempt because the provider may have charged. | Baseline |
++| BEH-003 | Known transient failures and lost responses get up to three retries after the initial attempt, with delays of 1, 2 and 4 seconds. Success or a permanent decline ends the loop. Exhausted known failures are `failed`. An unresolved lost response is `unknown`. | [IDD-001](../intents/001-payment-retries.md) |
+ | BEH-004 | Resubmitting the same merchant, key and amount returns the same payment and attempt history. A different amount returns 409. Keys are scoped to merchants. | Baseline |
+ 
+ `pending` is internal. The API returns a terminal result from synchronous submission.
+--- a/memory/invariants.md
++++ b/memory/invariants.md
+@@ -4,7 +4,8 @@
+     critical: true
+     tests:
+       - verification/test_invariants.py::test_concurrent_submissions
+-    intents: []
++      - verification/test_acceptance.py::test_charge_survives_lost_response
++    intents: [IDD-001]
+   - id: INV-002
+     critical: true
+     tests:
+@@ -21,7 +22,7 @@
+ 
+ | ID | Guarantee | Rationale | Criticality | Origin |
+ | --- | --- | --- | --- | --- |
+-| INV-001 | One logical payment yields at most one simulated charge within the documented process scope. | Avoid overcharging after concurrent submissions or uncertain responses. | Critical | Baseline |
++| INV-001 | One logical payment yields at most one simulated charge within the documented process scope. | Avoid overcharging after concurrent submissions or uncertain responses. | Critical | Baseline, [IDD-001](../intents/001-payment-retries.md) |
+ | INV-002 | Resubmitting a completed payment does not charge again. | Clients can safely replay submissions. | Critical | Baseline |
+ | INV-003 | Permanent failures are never automatically retried. | Repeating a decline cannot resolve the underlying rejection. | Critical | Baseline |
+ 
+--- a/tests/test_payments.py
++++ b/tests/test_payments.py
+@@ -35,3 +35,11 @@
+ def test_amount_validation():
+     with TestClient(create_app()) as client:
+         assert client.post("/payments", json={**PAYMENT, "amount_minor": 0}).status_code == 422
++
++
++def test_retries_ordinary_transient_failure():
++    provider = SimulatedProvider([Outcome.TRANSIENT, Outcome.SUCCESS])
++    sleeps = []
++    with TestClient(create_app(provider, sleeps.append)) as client:
++        assert client.post("/payments", json=PAYMENT).json()["status"] == "succeeded"
++        assert sleeps == [1]

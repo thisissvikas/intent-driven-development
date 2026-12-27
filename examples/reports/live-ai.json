@@ -1,0 +1,439 @@
+{
+  "execution": {
+    "format_version": 1,
+    "intent_id": "IDD-002",
+    "revision": "0f9635a8baafd11b8ed4b8207b1820768aa3a400",
+    "base_revision": "d92508a7b2170a0795a36873bd7963f737a31254",
+    "working_tree": false,
+    "fingerprint": "a11e3979a91ccb3d974cd48091cfc47b3b43ebc6b05c5f00bdcf818287202d7f",
+    "generated_at": "2026-12-27T09:18:12.996089Z",
+    "elapsed_seconds": 1.279,
+    "metadata_valid": true,
+    "prechecks_passed": true,
+    "units": {
+      "exit_code": 0,
+      "duration_seconds": 0.462,
+      "complete": true,
+      "cases": [
+        {
+          "id": "tests/test_payments.py::test_create_and_get",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_provider_permanent_failure",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing/attempts]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_amount_validation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retries_ordinary_transient_failure",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "regression": {
+      "exit_code": 0,
+      "duration_seconds": 0.415,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_acceptance.py::test_backoff",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_charge_survives_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_acceptance.py::test_exhaustion",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_transient_recovery",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_invariants.py::test_completed_payment_replay",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_concurrent_submissions",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_permanent_failure_is_terminal",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_conflicting_amount",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_payment_keys_are_merchant_scoped",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_success_contract",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "independent": {
+      "exit_code": 0,
+      "duration_seconds": 0.375,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_merchant_retries.py::test_configured_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_default_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_in_flight_policy_is_stable",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_invalid_limits",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_lower_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_merchant_isolation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_zero_retries",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        }
+      ]
+    }
+  },
+  "specification": "intents/002-configurable-retries.md",
+  "approval_reference": "example",
+  "title": "Merchant-specific retry limits",
+  "original_intent": "Allow merchants to configure a retry limit between zero and three while preserving the existing behaviour for merchants without an explicit configuration.",
+  "behavioural_changes": [
+    "Allow each merchant to configure a limit of zero through three retries.",
+    "Keep the default at three and take the limit when a logical payment is reserved.",
+    "Keep the existing backoff and stable provider key across retries."
+  ],
+  "criteria": [
+    {
+      "id": "AC-006",
+      "title": "A merchant can disable retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_zero_retries"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-007",
+      "title": "A merchant can configure fewer retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_lower_limit",
+        "verification/test_merchant_retries.py::test_in_flight_policy_is_stable"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-008",
+      "title": "The default remains three retries",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_default_limit"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-009",
+      "title": "Invalid retry limits are rejected",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_invalid_limits"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-010",
+      "title": "Configured retries cannot duplicate a charge",
+      "critical": true,
+      "tests": [
+        "verification/test_merchant_retries.py::test_configured_lost_response"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-011",
+      "title": "Previously approved payment behaviour remains intact",
+      "critical": false,
+      "tests": [
+        "verification/test_regression.py::test_success_contract",
+        "verification/test_invariants.py::test_completed_payment_replay",
+        "verification/test_invariants.py::test_permanent_failure_is_terminal"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-012",
+      "title": "Merchant policies are isolated",
+      "critical": false,
+      "tests": [
+        "verification/test_merchant_retries.py::test_merchant_isolation"
+      ],
+      "state": "PASSED"
+    }
+  ],
+  "coverage": {
+    "numerator": 7,
+    "denominator": 7
+  },
+  "alignment": {
+    "numerator": 7,
+    "denominator": 7
+  },
+  "conventional": "PASSED",
+  "regression": "PASSED",
+  "independent": "PASSED",
+  "critical_invariant_violations": [],
+  "observations": [
+    {
+      "test": "verification/test_acceptance.py::test_charge_survives_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_completed_payment_replay",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_concurrent_submissions",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_configured_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_zero_retries",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    }
+  ],
+  "qualitative": {
+    "status": "COMPLETED",
+    "model": "gpt-6-luna",
+    "findings": [
+      {
+        "dimension": "intent_alignment",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The change adds merchant-configurable limits from zero through three, uses three when no limit is configured, and snapshots the policy when reserving a payment. The listed acceptance criteria AC-006 through AC-012 all report PASSED.",
+        "supporting_evidence": "The reservation reads the merchant limit or DEFAULT_RETRY_LIMIT while holding the repository lock. Deterministic evidence reports 7/7 criteria passed.",
+        "source_references": [
+          "app/payment_service.py",
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No corrective action indicated by the supplied evidence."
+      },
+      {
+        "dimension": "implementation_completeness",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The implementation validates limits as strict integers in the specified range, permits one provider call at a zero-retry limit, preserves the existing backoff prefix, and retains the reserved payment's limit for replay. The specified AC tests all report PASSED.",
+        "supporting_evidence": "The loop runs from attempt 1 through retry_limit + 1, and sleeps 1, 2, and 4 seconds for eligible retries. Deterministic evidence reports AC-006 through AC-012 PASSED.",
+        "source_references": [
+          "app/payment_service.py",
+          "app/main.py",
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No implementation omission is demonstrated by the supplied artifacts."
+      },
+      {
+        "dimension": "unintended_behavioural_changes",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The change is limited to retry-policy configuration and selection at reservation. The default remains three retries, and the supplied regression checks report PASSED; no unrequested caller-visible change is demonstrated.",
+        "supporting_evidence": "The regression and invariant checks listed under AC-011 report PASSED, and the default-limit check under AC-008 reports PASSED.",
+        "source_references": [
+          "app/payment_service.py",
+          "app/main.py",
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No corrective action indicated by the supplied evidence."
+      },
+      {
+        "dimension": "business_guarantees",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The configured retry path reuses the payment ID as the provider key, and the supplied ledger observations show one charge in each reported lost-response, replay, concurrency, and zero-retry scenario. The critical invariant violation list is empty; completed-payment replay and permanent-failure checks also report PASSED.",
+        "supporting_evidence": "Reported expected and observed charges are both 1 for the listed scenarios, with matching total minor amounts. Deterministic evidence reports no critical invariant violations.",
+        "source_references": [
+          "app/payment_service.py",
+          "app/payment_provider.py",
+          "memory/invariants.md"
+        ],
+        "reviewer_action": "No guarantee breach is demonstrated by the supplied evidence."
+      },
+      {
+        "dimension": "architectural_consistency",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "Merchant limits are held in memory with the payment service and read under the same repository lock used for payment reservation, matching the specification's storage and snapshot constraints. The service continues using the existing simulated provider and per-payment processing lock.",
+        "supporting_evidence": "The implementation stores `_retry_limits` beside the payment maps, snapshots the limit inside `self._lock`, and retains the provider key and payment lock behavior.",
+        "source_references": [
+          "app/payment_service.py",
+          "app/payment_provider.py",
+          "memory/system.md",
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No architectural conflict is demonstrated by the supplied artifacts."
+      },
+      {
+        "dimension": "regression_risks",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The change modifies the retry count while preserving the default of three and the existing retry loop's backoff and provider-key behavior. The supplied regression and invariant checks report PASSED, and no regression is identified in the deterministic summary.",
+        "supporting_evidence": "AC-008 and AC-011 report PASSED; the listed replay, concurrency, and permanent-failure checks report the expected outcomes.",
+        "source_references": [
+          "app/payment_service.py",
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No regression is demonstrated by the supplied results."
+      },
+      {
+        "dimension": "project_memory_consistency",
+        "assessment": "NEEDS_ATTENTION",
+        "severity": "LOW",
+        "basis": "OBSERVED",
+        "explanation": "BEH-003 still describes up to three retries without limiting that statement to unconfigured merchants, while BEH-005 introduces merchant-specific limits. Read together, the entries leave the documented behavior ambiguous for configured merchants.",
+        "supporting_evidence": "BEH-003 states that transient failures and lost responses get up to three retries; BEH-005 states that a merchant can set zero through three retries.",
+        "source_references": [
+          "memory/behaviour.md"
+        ],
+        "reviewer_action": "Scope BEH-003 to the default or unconfigured policy and make the configured-policy behavior explicit in the behaviour table."
+      },
+      {
+        "dimension": "acceptance_criteria_gaps",
+        "assessment": "ALIGNED",
+        "severity": "NONE",
+        "basis": "OBSERVED",
+        "explanation": "The approved criteria cover zero and lower retry limits, in-flight policy stability, the default, invalid values, lost-response charge safety, existing behavior, and merchant isolation. No important gap in the declared intent is evident from the supplied specification.",
+        "supporting_evidence": "AC-006 through AC-012 map to the stated requirements, and all seven criteria report PASSED.",
+        "source_references": [
+          "intents/002-configurable-retries.md"
+        ],
+        "reviewer_action": "No criteria change is indicated by the supplied artifacts."
+      },
+      {
+        "dimension": "independent_verification_gaps",
+        "assessment": "NEEDS_ATTENTION",
+        "severity": "LOW",
+        "basis": "OBSERVED",
+        "explanation": "The deterministic evidence reports passing test names and aggregate outcomes, but does not provide assertion details for the exhausted ambiguous-outcome case or the exact backoff sequence under a reduced limit. The implementation appears to handle these paths, but this evidence summary alone does not establish those specific observations.",
+        "supporting_evidence": "The evidence lists `test_zero_retries` and `test_lower_limit` as passed but omits their assertions and observed statuses or sleep values.",
+        "source_references": [
+          "intents/002-configurable-retries.md",
+          "app/payment_service.py"
+        ],
+        "reviewer_action": "Confirm that executable tests assert `unknown` for an exhausted lost response at zero retries and verify the exact 1/2/4-second backoff prefix for configured limits."
+      }
+    ],
+    "usage": {
+      "input_tokens": 7087,
+      "output_tokens": 3061
+    },
+    "detail": "Actual OpenAI review of the recorded local IDD-002 commits. This snapshot predates the clarification to BEH-003."
+  },
+  "memory_changes": [
+    "memory/system.md",
+    "memory/behaviour.md",
+    "memory/invariants.md"
+  ],
+  "upstream_passed": true,
+  "recommendation": "ELIGIBLE FOR HUMAN REVIEW WITH ADVISORIES"
+}

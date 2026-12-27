@@ -1,0 +1,26 @@
+--- a/app/payment_service.py
++++ b/app/payment_service.py
+@@ -80,18 +80,20 @@
+ 
+     def _process(self, payment: Payment) -> None:
+         ambiguous = False
++        provider_key = payment.id
+         for number in range(1, 5):
+             if number > 1:
+                 self._sleep(2 ** (number - 2))
+-            # A lost response can hide a committed charge. Reuse the same provider key.
+-            outcome = self.provider.charge(payment.id, payment.request.amount_minor)
++            outcome = self.provider.charge(provider_key, payment.request.amount_minor)
+             payment.attempts.append(Attempt(number=number, outcome=outcome))
+             if outcome == Outcome.SUCCESS:
+                 payment.status = "succeeded"
+                 return
+             if outcome == Outcome.PERMANENT:
+                 break
+-            ambiguous |= outcome == Outcome.LOST_RESPONSE
++            if outcome == Outcome.LOST_RESPONSE:
++                ambiguous = True
++                provider_key = str(uuid4())
+         payment.status = "unknown" if ambiguous else "failed"
+ 
+     def get(self, payment_id: str) -> PaymentView:

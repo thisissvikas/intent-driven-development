@@ -1,0 +1,162 @@
+{
+  "execution": {
+    "format_version": 1,
+    "intent_id": "BASELINE",
+    "revision": null,
+    "base_revision": null,
+    "working_tree": true,
+    "fingerprint": "698d2dfc0d0007fdb5b4f307e323445b0647bc28e6a3373aaaca3288ae4f3027",
+    "generated_at": "2026-12-27T09:30:41.706359Z",
+    "elapsed_seconds": 1.152,
+    "metadata_valid": true,
+    "prechecks_passed": true,
+    "units": {
+      "exit_code": 0,
+      "duration_seconds": 0.407,
+      "complete": true,
+      "cases": [
+        {
+          "id": "tests/test_payments.py::test_create_and_get",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_provider_permanent_failure",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing/attempts]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_amount_validation",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "regression": {
+      "exit_code": 0,
+      "duration_seconds": 0.377,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_invariants.py::test_completed_payment_replay",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_concurrent_submissions",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_permanent_failure_is_terminal",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_conflicting_amount",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_payment_keys_are_merchant_scoped",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_success_contract",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "independent": {
+      "exit_code": 0,
+      "duration_seconds": 0.341,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_baseline.py::test_baseline_lost_response_stays_unknown",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_baseline.py::test_baseline_transient_has_no_retry",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    }
+  },
+  "specification": null,
+  "approval_reference": null,
+  "title": "Original payment behaviour",
+  "original_intent": null,
+  "behavioural_changes": [],
+  "criteria": [],
+  "coverage": {
+    "numerator": 0,
+    "denominator": 0
+  },
+  "alignment": {
+    "numerator": 0,
+    "denominator": 0
+  },
+  "conventional": "PASSED",
+  "regression": "PASSED",
+  "independent": "PASSED",
+  "critical_invariant_violations": [],
+  "observations": [
+    {
+      "test": "verification/test_invariants.py::test_completed_payment_replay",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_concurrent_submissions",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_baseline.py::test_baseline_lost_response_stays_unknown",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    }
+  ],
+  "qualitative": {
+    "status": "NOT CONFIGURED"
+  },
+  "memory_changes": [],
+  "upstream_passed": true,
+  "recommendation": "ELIGIBLE FOR HUMAN REVIEW"
+}
