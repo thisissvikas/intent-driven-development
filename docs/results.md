@@ -156,6 +156,33 @@ The model raised two low-severity advisories.
   no backoff delays and exactly one charge in the provider ledger.
   [Test at the reviewed revision](https://github.com/thisissvikas/intent-driven-development/blob/54a10823b1f79f874ca34cc9bc71811fe92f95fb/verification/test_merchant_retries.py#L9-L18)
 
+## IDD-003 in practice
+
+Merchants could set a payment retry limit. IDD-003 let them see whether they were using
+the default or an override, and reset the override for future payments. Payments already
+reserved kept their original policy.
+
+The repository owner merged the intent and five acceptance checks before implementation.
+That merge provided the approval record and the baseline for the next PR. The implementation
+PR then merged the change alongside the updated API contract, approved behaviour and
+invariant evidence in project memory. [Specification PR #2](https://github.com/thisissvikas/intent-driven-development/pull/2) ·
+[Implementation PR #3](https://github.com/thisissvikas/intent-driven-development/pull/3)
+
+| Validation | IDD-003 acceptance | Prior regressions | Evidence |
+| --- | ---: | ---: | --- |
+| Before implementation, approved spec at `db1b9e0` | 0/5 | 17/17 | [Local baseline JSON](../examples/reports/idd-003-before.json) |
+| After implementation, verified PR revision `f46289d` | 5/5 | 17/17 | [GitHub verification run](https://github.com/thisissvikas/intent-driven-development/actions/runs/52092407604) · [Captured CI JSON](../examples/reports/idd-003-after.json) |
+
+The baseline returned HTTP 405 for the new requests. After implementation, the replay
+check recorded exactly one charge even when a merchant reset the policy after a lost provider
+response. The approved model review updated the original PR comment with all nine categories
+rated **Aligned**. [PR review comment](https://github.com/thisissvikas/intent-driven-development/pull/3#issuecomment-8117631387)
+
+A fresh verification on merged `main` at `bcd1e31` passed all five checks and reported zero
+critical invariant violations. The merged memory records when the reset applies and which
+replay check supports the charge guarantee. [Merged behaviour](../memory/behaviour.md) ·
+[Merged invariants](../memory/invariants.md)
+
 ## What the experiment supports
 
 The ledger distinguished one logical success from two actual charges. Conventional tests

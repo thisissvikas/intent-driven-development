@@ -1,0 +1,342 @@
+{
+  "execution": {
+    "format_version": 1,
+    "intent_id": "IDD-003",
+    "revision": "f46289dd37e6f87e43b3ec0545e4ee148bea3432",
+    "base_revision": "db1b9e0a21827eab300de639212ba2b5ed0af250",
+    "working_tree": false,
+    "fingerprint": "1cc8de69b557cc237e5986d5bdb3ebc9b70a0bac070a044faa2ea55d65558f9c",
+    "generated_at": "2026-12-27T10:06:27.067751Z",
+    "elapsed_seconds": 1.945,
+    "metadata_valid": true,
+    "prechecks_passed": true,
+    "units": {
+      "exit_code": 0,
+      "duration_seconds": 0.992,
+      "complete": true,
+      "cases": [
+        {
+          "id": "tests/test_payments.py::test_create_and_get",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_provider_permanent_failure",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_unknown_payment[/payments/missing/attempts]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_amount_validation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retries_ordinary_transient_failure",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retry_policy_routes_share_merchant_id_validation[GET-None]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retry_policy_routes_share_merchant_id_validation[PUT-body1]",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "tests/test_payments.py::test_retry_policy_routes_share_merchant_id_validation[DELETE-None]",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "regression": {
+      "exit_code": 0,
+      "duration_seconds": 0.519,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_acceptance.py::test_backoff",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_charge_survives_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_acceptance.py::test_exhaustion",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_acceptance.py::test_transient_recovery",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_invariants.py::test_completed_payment_replay",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_concurrent_submissions",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_invariants.py::test_permanent_failure_is_terminal",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_configured_lost_response",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_default_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_in_flight_policy_is_stable",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_invalid_limits",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_lower_limit",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_merchant_isolation",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_merchant_retries.py::test_zero_retries",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_regression.py::test_conflicting_amount",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_payment_keys_are_merchant_scoped",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_regression.py::test_success_contract",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    },
+    "independent": {
+      "exit_code": 0,
+      "duration_seconds": 0.418,
+      "complete": true,
+      "cases": [
+        {
+          "id": "verification/test_retry_policy_reset.py::test_effective_policy_distinguishes_default_and_override",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_retry_policy_reset.py::test_repeatable_reset_restores_default_for_new_payments",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_retry_policy_reset.py::test_reset_is_scoped_to_one_merchant",
+          "state": "PASSED",
+          "charges": null
+        },
+        {
+          "id": "verification/test_retry_policy_reset.py::test_reset_preserves_ambiguous_payment_replay",
+          "state": "PASSED",
+          "charges": {
+            "expected_charges": 1,
+            "observed_charges": 1,
+            "expected_total_minor": 100000,
+            "observed_total_minor": 100000
+          }
+        },
+        {
+          "id": "verification/test_retry_policy_reset.py::test_reset_preserves_in_flight_policy",
+          "state": "PASSED",
+          "charges": null
+        }
+      ]
+    }
+  },
+  "specification": "intents/003-retry-policy-reset.md",
+  "approval_reference": "specification-pr",
+  "title": "Inspect and reset merchant retry overrides",
+  "original_intent": "Merchants should be able to see whether they are using the default retry policy or their own override, and return to the default when they no longer need the override. Payments already started should keep the policy they started with.",
+  "behavioural_changes": [
+    "Show the effective retry limit and whether it comes from the default or a merchant override.",
+    "Allow a merchant to remove its override and inherit the default for newly reserved payments.",
+    "Keep other merchants' policies and previously reserved payments intact."
+  ],
+  "criteria": [
+    {
+      "id": "AC-013",
+      "title": "Merchants can read the effective retry limit and its source",
+      "critical": false,
+      "tests": [
+        "verification/test_retry_policy_reset.py::test_effective_policy_distinguishes_default_and_override"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-014",
+      "title": "An idempotent reset restores the default retry policy for new payments",
+      "critical": false,
+      "tests": [
+        "verification/test_retry_policy_reset.py::test_repeatable_reset_restores_default_for_new_payments"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-015",
+      "title": "Reset preserves other merchants' retry policies",
+      "critical": false,
+      "tests": [
+        "verification/test_retry_policy_reset.py::test_reset_is_scoped_to_one_merchant"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-016",
+      "title": "A reset preserves the retry limit of a payment already in flight",
+      "critical": false,
+      "tests": [
+        "verification/test_retry_policy_reset.py::test_reset_preserves_in_flight_policy"
+      ],
+      "state": "PASSED"
+    },
+    {
+      "id": "AC-017",
+      "title": "Resubmitting a payment after reset and a lost response cannot charge again",
+      "critical": true,
+      "tests": [
+        "verification/test_retry_policy_reset.py::test_reset_preserves_ambiguous_payment_replay"
+      ],
+      "state": "PASSED"
+    }
+  ],
+  "coverage": {
+    "numerator": 5,
+    "denominator": 5
+  },
+  "alignment": {
+    "numerator": 5,
+    "denominator": 5
+  },
+  "conventional": "PASSED",
+  "regression": "PASSED",
+  "independent": "PASSED",
+  "critical_invariant_violations": [],
+  "observations": [
+    {
+      "test": "verification/test_acceptance.py::test_charge_survives_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_completed_payment_replay",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_invariants.py::test_concurrent_submissions",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_configured_lost_response",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_merchant_retries.py::test_zero_retries",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    },
+    {
+      "test": "verification/test_retry_policy_reset.py::test_reset_preserves_ambiguous_payment_replay",
+      "expected_charges": 1,
+      "observed_charges": 1,
+      "expected_total_minor": 100000,
+      "observed_total_minor": 100000
+    }
+  ],
+  "qualitative": {
+    "status": "NOT CONFIGURED"
+  },
+  "memory_changes": [
+    "memory/system.md",
+    "memory/behaviour.md",
+    "memory/invariants.md"
+  ],
+  "upstream_passed": true,
+  "recommendation": "ELIGIBLE FOR HUMAN REVIEW"
+}
