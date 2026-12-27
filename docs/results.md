@@ -132,6 +132,30 @@ merchant tests already assert the `unknown` terminal status and the reduced back
 The live report preserves the earlier reviewed snapshot. The qualitative advisories did not
 change the 7/7 deterministic result.
 
+## GitHub Actions smoke test
+
+On 27 December 2026, draft PR #1 exercised both workflows against `main` with a
+one-line source comment added to `app/main.py`. The candidate revision was `54a1082`, the base
+was `a8bf455`, and the PR selected IDD-002. [Draft PR #1](https://github.com/thisissvikas/intent-driven-development/pull/1)
+
+| Stage | Observed result |
+| --- | --- |
+| Deterministic verification | Six conventional, ten regression and seven independent tests passed. The evidence reported 7/7 coverage, 7/7 alignment and zero critical invariant violations. [Verification run](https://github.com/thisissvikas/intent-driven-development/actions/runs/52089389945) |
+| Initial publication | The trusted reporting workflow posted one deterministic bot comment on the PR. GitHub paused the model job for approval in the `idd-ai-review` environment. [Reporting run](https://github.com/thisissvikas/intent-driven-development/actions/runs/52089421953) |
+| Approved model review | GPT-6 Luna completed with 5,520 input tokens and 3,354 output tokens. The recommendation was **Eligible for human review with advisories**. [Model job](https://github.com/thisissvikas/intent-driven-development/actions/runs/52089421953/job/161064562776) |
+| In-place update | The PR had one IDD bot comment after model review. Its GitHub ID was still `8117148097`, and its body included the completed qualitative findings. [Updated comment](https://github.com/thisissvikas/intent-driven-development/pull/1#issuecomment-8117148097) |
+
+The model raised two low-severity advisories.
+
+- **Acceptance criteria gap.** AC-006's title says a merchant can disable retries. The
+  model suggested explicitly stating the specification's required `unknown` outcome
+  when a provider response is lost and the retry limit is zero.
+- **Independent verification evidence gap.** The review received the passing
+  `test_zero_retries` result. The model asked for the assertions behind that result.
+  Inspection of the test confirms that it requires `unknown`, one provider attempt,
+  no backoff delays and exactly one charge in the provider ledger.
+  [Test at the reviewed revision](https://github.com/thisissvikas/intent-driven-development/blob/54a10823b1f79f874ca34cc9bc71811fe92f95fb/verification/test_merchant_retries.py#L9-L18)
+
 ## What the experiment supports
 
 The ledger distinguished one logical success from two actual charges. Conventional tests
@@ -144,9 +168,9 @@ Local checks covered malformed and incomplete evidence, invalid mappings, model 
 timeouts and missing credentials with mocks. The GitHub workflow syntax was checked locally
 and the verification adapter passed a specification-only case and a corrected implementation
 using separate local Git commits. It rejected the defective implementation with exit 1 and
-still produced evidence. Comment creation, update and freshness were exercised with mocked API responses. No live GitHub
-Actions run, branch protection enforcement, bot comment, or protected deployment approval
-was observed.
+still produced evidence. Mocked API checks exercised comment creation, updates and rejection
+of stale results. The [live smoke test](#github-actions-smoke-test) covered a passing
+same-repository draft PR. Branch protection and fork PRs remain outside its scope.
 
 This experiment establishes feasibility within its demonstration scope. It leaves production
 durability, multi-worker concurrency, provider key expiry, process crashes and real
