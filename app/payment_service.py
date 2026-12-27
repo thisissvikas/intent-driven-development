@@ -24,6 +24,10 @@ class RetryPolicy(BaseModel):
     retry_limit: int = Field(ge=0, le=3, strict=True)
 
 
+class EffectiveRetryPolicy(RetryPolicy):
+    source: Literal["default", "override"]
+
+
 class PaymentView(BaseModel):
     id: str
     merchant_id: str
@@ -72,6 +76,17 @@ class PaymentService:
     def configure_retries(self, merchant_id: str, policy: RetryPolicy) -> None:
         with self._lock:
             self._retry_limits[merchant_id] = policy.retry_limit
+
+    def get_retry_policy(self, merchant_id: str) -> EffectiveRetryPolicy:
+        with self._lock:
+            override = self._retry_limits.get(merchant_id)
+        if override is None:
+            return EffectiveRetryPolicy(retry_limit=DEFAULT_RETRY_LIMIT, source="default")
+        return EffectiveRetryPolicy(retry_limit=override, source="override")
+
+    def reset_retries(self, merchant_id: str) -> None:
+        with self._lock:
+            self._retry_limits.pop(merchant_id, None)
 
     def submit(self, request: PaymentRequest) -> PaymentView:
         key = (request.merchant_id, request.idempotency_key)

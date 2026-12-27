@@ -43,3 +43,14 @@ def test_retries_ordinary_transient_failure():
     with TestClient(create_app(provider, sleeps.append)) as client:
         assert client.post("/payments", json=PAYMENT).json()["status"] == "succeeded"
         assert sleeps == [1]
+
+
+@pytest.mark.parametrize(
+    ("method", "body"), [("GET", None), ("PUT", {"retry_limit": 0}), ("DELETE", None)]
+)
+def test_retry_policy_routes_share_merchant_id_validation(method, body):
+    merchant_id = "m" * 81
+    with TestClient(create_app()) as client:
+        response = client.request(method, f"/merchants/{merchant_id}/retry-policy", json=body)
+        assert response.status_code == 422
+        assert any(error["loc"] == ["path", "merchant_id"] for error in response.json()["detail"])
